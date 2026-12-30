@@ -1,0 +1,479 @@
+[
+  {
+    "id": "antibiotics-cold-flu",
+    "title": "Antibiotics cure the common cold or flu",
+    "category": "Cold & Flu",
+    "keywords": [
+      "antibiotic",
+      "antibiotics",
+      "common cold",
+      "cold",
+      "flu",
+      "influenza",
+      "virus",
+      "viral",
+      "bacteria",
+      "bacterial",
+      "cure cold",
+      "cure flu",
+      "sore throat",
+      "runny nose",
+      "amoxicillin",
+      "z-pak",
+      "penicillin"
+    ],
+    "status": "Common myth",
+    "sourceName": "CDC",
+    "sourceUrl": "https://www.cdc.gov/antibiotic-use/",
+    "explanations": {
+      "standard": "Antibiotics only treat infections caused by bacteria—such as strep throat or certain ear infections—not viruses. Because the common cold and seasonal flu are caused by viruses, antibiotics will not cure them, shorten recovery time, or stop them from spreading. Using antibiotics when they are not needed increases the risk of side effects and drives antibiotic resistance, making future bacterial infections harder to treat.",
+      "simple": "Colds and the flu are caused by viruses, not bacteria. Antibiotics only kill bacteria, so they will not help you recover from a cold or the flu. Taking them when you don't need them can cause side effects and make the medicine less effective in the future.",
+      "kidFriendly": "Think of germs like two different teams: bacteria and viruses. Antibiotics are like superheroes that only fight bacteria. Colds and the flu are caused by viruses, so antibiotics can't stop them—rest, water, and time help your body beat them instead!"
+    },
+    "doctorQuestions": [
+      "Are my current symptoms more likely caused by a virus or a bacterial infection?",
+      "What warning signs would mean I should be checked again for a secondary bacterial infection?",
+      "Which safe, over-the-counter options can help keep me comfortable while I recover?"
+    ]
+  },
+  {
+    "id": "vaccines-autism",
+    "title": "Vaccines cause autism",
+    "category": "Vaccines",
+    "keywords": [
+      "vaccine",
+      "vaccines",
+      "vaccination",
+      "autism",
+      "asd",
+      "mmr",
+      "measles",
+      "thimerosal",
+      "thiomersal",
+      "childhood vaccines",
+      "immunization",
+      "shots cause autism"
+    ],
+    "status": "Common myth",
+    "sourceName": "WHO",
+    "sourceUrl": "https://www.who.int/news-room/questions-and-answers/item/vaccines-and-immunization-vaccine-safety",
+    "explanations": {
+      "standard": "Decades of large-scale, peer-reviewed studies involving millions of children worldwide have found no link between vaccines and autism. This includes the measles, mumps, and rubella (MMR) vaccine as well as specific vaccine ingredients such as thiomersal. The original 1998 paper that sparked this claim was formally retracted due to serious methodological flaws and ethical violations. Vaccines undergo rigorous safety testing before and after approval.",
+      "simple": "Many large studies around the world have tested this question carefully, and all found no link between vaccines and autism. Neither the MMR vaccine nor vaccine ingredients cause autism. The old 1998 study that started this rumor was found to be seriously flawed and was removed from the medical journal.",
+      "kidFriendly": "Scientists around the world studied millions of kids to check if vaccines cause autism, and the answer is a clear no! Vaccines are like a training shield that teaches your body to fight off serious germs and keep you healthy."
+    },
+    "doctorQuestions": [
+      "Can you walk me through the safety record and common side effects of the vaccines recommended for my family?",
+      "Which reliable public health resources can I read if I have questions about a specific vaccine ingredient?",
+      "How is the recommended immunization schedule spaced out, and what is the reason behind that timing?"
+    ]
+  },
+  {
+    "id": "flu-shot-causes-flu",
+    "title": "The flu shot can give you the flu",
+    "category": "Vaccines",
+    "keywords": [
+      "flu shot",
+      "flu vaccine",
+      "give you the flu",
+      "gives you the flu",
+      "catch the flu",
+      "influenza vaccine",
+      "sick after flu shot",
+      "side effects",
+      "jab",
+      "vaccine makes you sick"
+    ],
+    "status": "Common myth",
+    "sourceName": "CDC",
+    "sourceUrl": "https://www.cdc.gov/flu/",
+    "explanations": {
+      "standard": "An injected flu shot cannot give you the flu because it is made either with inactivated (killed) viruses or with a single protein from a flu virus rather than a live, replicating virus. It takes about two weeks after vaccination for protective antibodies to develop, so someone exposed to a flu or cold virus shortly before or after their shot may still fall ill by coincidence. Mild soreness, fatigue, or a low-grade ache are signs of the immune system building protection.",
+      "simple": "The flu shot cannot cause the flu because it does not contain a live flu virus that can infect you. You might feel a sore arm or mild tiredness for a day or two as your body builds protection. If you catch a cold or flu right after your shot, it is usually because you were exposed before the two weeks it takes to build immunity.",
+      "kidFriendly": "The flu shot doesn't have live flu germs that can make you sick, so it can't give you the flu. Your arm might feel a little sore afterward—that's just your body practicing how to block the real flu virus!"
+    },
+    "doctorQuestions": [
+      "When is the best time of year for me to get my annual flu vaccine?",
+      "Which side effects are normal for a day or two afterward, and when should I reach out?",
+      "Is there a specific formulation of the flu vaccine that fits my age or health history best?"
+    ]
+  },
+  {
+    "id": "wet-hair-cold",
+    "title": "Going outside with wet hair causes a cold",
+    "category": "Cold & Flu",
+    "keywords": [
+      "wet hair",
+      "cold weather",
+      "going outside",
+      "winter",
+      "draft",
+      "chilly",
+      "catch a cold",
+      "freezing",
+      "jacket",
+      "common cold",
+      "rain"
+    ],
+    "status": "Common myth",
+    "sourceName": "MedlinePlus",
+    "sourceUrl": "https://medlineplus.gov/commoncold.html",
+    "explanations": {
+      "standard": "Stepping outside with wet hair or into chilly air does not directly cause a cold. Colds are caused exclusively by respiratory viruses, most commonly rhinoviruses, which spread through droplets and close contact with infected people. People tend to catch more colds in cooler seasons mainly because they spend more time indoors close together and because some viruses survive slightly longer in drier, colder air.",
+      "simple": "Wet hair and cold air cannot give you a cold on their own. Only viruses cause colds, and you catch them from other people or contaminated surfaces. We see more colds in winter mostly because people spend more time indoors together where germs spread easily.",
+      "kidFriendly": "Going out with wet hair might make your head feel chilly, but it can't give you a cold! Colds only come from tiny germs called viruses that spread when people cough, sneeze, or share things."
+    },
+    "doctorQuestions": [
+      "What everyday habits actually give the best protection against catching seasonal colds?",
+      "How can I tell the difference between a typical viral cold and allergies or a sinus infection?",
+      "At what point should a lingering cold be evaluated by a clinician?"
+    ]
+  },
+  {
+    "id": "sugar-hyperactivity",
+    "title": "Eating sugar makes children hyperactive",
+    "category": "Nutrition",
+    "keywords": [
+      "sugar",
+      "hyperactive",
+      "hyperactivity",
+      "candy",
+      "sweets",
+      "sugar rush",
+      "children",
+      "kids",
+      "adhd",
+      "behavior",
+      "chocolate",
+      "soda",
+      "birthday party"
+    ],
+    "status": "Common myth",
+    "sourceName": "MedlinePlus",
+    "sourceUrl": "https://medlineplus.gov/ency/article/002426.htm",
+    "explanations": {
+      "standard": "Multiple controlled clinical studies have consistently found no direct link between eating sugar and hyperactive behavior in children. Researchers note that excitement around events where sugary treats are served—such as birthday parties or holidays—and parent expectations often explain the perceived 'sugar rush.' Still, limiting added sugars remains important for dental health, steady energy, and long-term metabolic health.",
+      "simple": "Careful studies show that sugar does not actually cause hyperactivity in kids. High energy at parties usually comes from the fun setting, games, and excitement rather than the sweets. Even so, cutting back on added sugar is still a great idea for healthy teeth and balanced nutrition.",
+      "kidFriendly": "Eating candy doesn't flip a 'hyper switch' inside kids—scientists tested it and found that exciting parties and games are usually what make kids extra bouncy! Still, too much sugar isn't great for your teeth or steady energy."
+    },
+    "doctorQuestions": [
+      "How much added sugar per day is generally appropriate for my child's age?",
+      "If I notice big swings in energy or focus, what other factors like sleep or meal timing should I track?",
+      "What balanced snacks can help keep energy steady without relying on sugary drinks or treats?"
+    ]
+  },
+  {
+    "id": "detox-cleanses",
+    "title": "Detox teas and juice cleanses flush toxins from your body",
+    "category": "Nutrition",
+    "keywords": [
+      "detox",
+      "detox tea",
+      "juice cleanse",
+      "cleanse",
+      "flush toxins",
+      "toxins",
+      "liver detox",
+      "weight loss tea",
+      "celery juice",
+      "charcoal",
+      "body cleanse",
+      "reset"
+    ],
+    "status": "Common myth",
+    "sourceName": "NHS",
+    "sourceUrl": "https://www.nhs.uk/live-well/eat-well/how-to-eat-a-balanced-diet/",
+    "explanations": {
+      "standard": "There is no scientific evidence that commercial detox teas, juice cleanses, or extreme fasting regimens remove toxins from the body more effectively than your natural organs. A healthy liver, kidneys, lungs, and digestive tract continuously filter and eliminate waste products around the clock. Some detox products also contain strong laxatives or undeclared stimulants that can cause dehydration, electrolyte imbalance, or drug interactions.",
+      "simple": "You don't need detox teas or juice cleanses to clean your body. Your liver and kidneys already remove waste every single day. In fact, some detox drinks act like laxatives and can cause dehydration or stomach trouble. A balanced diet with fiber, fruits, vegetables, and water supports your body best.",
+      "kidFriendly": "Your body already has its own built-in cleaning team—your liver and kidneys work all day long to keep things tidy! You don't need special 'detox' teas; eating colorful fruits and veggies and drinking water helps your team do a great job."
+    },
+    "doctorQuestions": [
+      "Are there any risks if someone tries a juice cleanse or herbal detox tea alongside regular medications?",
+      "What simple food habits do you recommend to support long-term liver and digestive health?",
+      "Which symptoms would suggest I need an actual medical checkup rather than a diet reset?"
+    ]
+  },
+  {
+    "id": "vitamin-c-cold",
+    "title": "High-dose vitamin C prevents the common cold",
+    "category": "Vitamins",
+    "keywords": [
+      "vitamin c",
+      "ascorbic acid",
+      "orange juice",
+      "prevent cold",
+      "cure cold",
+      "cold remedy",
+      "immune boost",
+      "mega dose",
+      "emergen-c",
+      "supplement",
+      "cold"
+    ],
+    "status": "Needs context",
+    "sourceName": "NHS",
+    "sourceUrl": "https://www.nhs.uk/conditions/common-cold/",
+    "explanations": {
+      "standard": "For most people, taking vitamin C supplements—even in high doses—does not prevent you from catching a common cold. Large reviews suggest that regular daily supplementation may very slightly shorten cold duration (by roughly 8% in adults), while starting vitamin C only after symptoms appear shows little consistent benefit. Excess vitamin C is mostly excreted in urine, and very high doses can trigger stomach upset or kidney stones in susceptible individuals.",
+      "simple": "Taking extra vitamin C usually won't stop you from catching a cold. If you take it every single day before getting sick, it might shorten a cold just a tiny bit—maybe half a day. Most people get all the vitamin C they need from fruits and vegetables like citrus, berries, and bell peppers.",
+      "kidFriendly": "Vitamin C helps keep your body strong, like eating oranges and strawberries, but taking huge amounts usually won't stop a cold from showing up. Eating fruits and veggies regularly is the best way to give your immune system a steady boost!"
+    },
+    "doctorQuestions": [
+      "Am I likely getting enough vitamin C from my regular meals, or would a supplement make sense for me?",
+      "What is the safe upper daily limit for vitamin C to avoid stomach upset or kidney issues?",
+      "Could a high-dose supplement interact with any lab tests or medications I take?"
+    ]
+  },
+  {
+    "id": "eight-glasses-water",
+    "title": "Everyone must drink 8 glasses of water every day",
+    "category": "Hydration",
+    "keywords": [
+      "8 glasses",
+      "eight glasses",
+      "water",
+      "hydration",
+      "dehydration",
+      "drink water",
+      "fluid intake",
+      "2 liters",
+      "how much water",
+      "urine color",
+      "coffee",
+      "tea"
+    ],
+    "status": "Needs context",
+    "sourceName": "NHS",
+    "sourceUrl": "https://www.nhs.uk/live-well/eat-well/water-drinks-and-hydration/",
+    "explanations": {
+      "standard": "The classic '8 glasses a day' guideline is a simple rule of thumb rather than a strict medical requirement. Actual fluid needs vary widely based on body size, climate, physical activity, pregnancy, and health conditions. Many fluids count toward daily hydration—including water, milk, herbal teas, and water-rich foods like fruits and soups. Pale straw-colored urine and low thirst are practical everyday signs of healthy hydration.",
+      "simple": "There is no single magic number of glasses that fits everyone. Depending on your body, the weather, and how active you are, you may need more or less than 8 glasses. Water, milk, tea, and juicy foods all count. Checking that your urine is a pale yellow color is an easy way to know you're hydrated.",
+      "kidFriendly": "Everyone's body needs a slightly different amount of water—you need more on hot days or after running around at recess! Water, milk, and juicy fruits like watermelon all help keep you hydrated. Drinking when you feel thirsty is a smart habit."
+    },
+    "doctorQuestions": [
+      "Based on my activity level and health history, is there a daily fluid target I should aim for?",
+      "Do any of my medications affect how much fluid or electrolytes I need?",
+      "What signs of dehydration—or drinking too much water—should I watch out for?"
+    ]
+  },
+  {
+    "id": "weekend-catch-up-sleep",
+    "title": "You can fully catch up on lost sleep over the weekend",
+    "category": "Sleep",
+    "keywords": [
+      "catch up on sleep",
+      "weekend sleep",
+      "sleep debt",
+      "sleep in",
+      "tired",
+      "insomnia",
+      "recovery sleep",
+      "weekday sleep",
+      "naps",
+      "sleep schedule"
+    ],
+    "status": "Needs context",
+    "sourceName": "CDC",
+    "sourceUrl": "https://www.cdc.gov/sleep/",
+    "explanations": {
+      "standard": "Sleeping in on the weekend can modestly reduce daytime sleepiness after a short week, but it rarely erases the full biological effects of chronic weekday sleep loss. Shifting wake-up times dramatically can also disrupt your circadian rhythm—similar to mild jet lag—making Monday mornings harder. Research shows that keeping a consistent bedtime and wake time across all seven days supports better metabolism, mood, and cognitive alertness.",
+      "simple": "Sleeping extra on Saturday and Sunday can help you feel a bit more rested after a tiring week, but it doesn't completely undo losing sleep every weekday. Big changes in your wake-up time can also confuse your body clock. Going to bed and waking up around the same time every day works best.",
+      "kidFriendly": "Sleeping in on the weekend can help a tired body recharge a little, kind of like a quick battery top-up. But staying up late all week and sleeping super late on Saturday confuses your body clock—regular bedtimes give you the best superpower energy!"
+    },
+    "doctorQuestions": [
+      "How might irregular weekend sleep schedules be affecting my daytime energy or mood?",
+      "What practical wind-down routine works best if I consistently struggle to fall asleep on weeknights?",
+      "When is persistent daytime tiredness a reason to screen for sleep disorders?"
+    ]
+  },
+  {
+    "id": "daily-multivitamin",
+    "title": "Everyone needs a daily multivitamin supplement",
+    "category": "Vitamins",
+    "keywords": [
+      "multivitamin",
+      "daily vitamin",
+      "supplements",
+      "dietary supplement",
+      "pills",
+      "nutrients",
+      "deficiency",
+      "vitamins",
+      "minerals",
+      "balanced diet",
+      "gummy vitamins"
+    ],
+    "status": "Needs context",
+    "sourceName": "MedlinePlus",
+    "sourceUrl": "https://medlineplus.gov/dietarysupplements.html",
+    "explanations": {
+      "standard": "Most healthy adults who eat a varied, balanced diet do not strictly need a daily multivitamin to prevent chronic disease. Whole foods provide vitamins alongside fiber and beneficial plant compounds that pills cannot replicate. However, targeted supplements can be important for specific groups—such as folic acid for people who may become pregnant, vitamin B12 for vegans, or vitamin D during low-sunlight months. Check with a clinician before starting new supplements.",
+      "simple": "If you eat a balanced mix of foods, you probably don't need a daily multivitamin. Real food gives you fiber and other helpful nutrients that a pill can't copy. Still, certain people—like those who are pregnant, eat plant-based diets, or get little sun—may benefit from specific vitamins recommended by a doctor.",
+      "kidFriendly": "For most people, eating colorful foods like veggies, fruit, beans, and grains gives the body the vitamins it needs! Some people need an extra helper vitamin chosen by a doctor, so it's always smart to ask a grown-up or doctor before taking vitamin pills."
+    },
+    "doctorQuestions": [
+      "Based on my diet and lifestyle, are there any specific nutrients I might be running low on?",
+      "Would blood work help determine whether I actually need a supplement instead of guessing?",
+      "Could a multivitamin overlap or interact with any prescriptions I already take?"
+    ]
+  },
+  {
+    "id": "blue-light-eye-strain",
+    "title": "Screens permanently ruin your eyes and require blue-light glasses",
+    "category": "Screen Time",
+    "keywords": [
+      "screen time",
+      "blue light",
+      "blue light glasses",
+      "eye strain",
+      "digital eye strain",
+      "ruin eyes",
+      "eyesight",
+      "computer vision",
+      "20-20-20",
+      "phone screen",
+      "laptop screen",
+      "blurry vision",
+      "dry eyes"
+    ],
+    "status": "Needs context",
+    "sourceName": "MedlinePlus",
+    "sourceUrl": "https://medlineplus.gov/eyecare.html",
+    "explanations": {
+      "standard": "Extended screen use causes uncomfortable symptoms known as digital eye strain—such as dryness, irritation, and tired focusing muscles—mainly because people blink less often and stare at a fixed close distance. It does not permanently damage the adult retina in typical everyday settings. Current evidence shows blue-light-blocking lenses offer limited benefit for eye strain itself, though dimming screens at night may help sleep comfort. Simple breaks using the 20-20-20 rule are far more effective.",
+      "simple": "Looking at screens for a long time can make your eyes feel dry, tired, or sore, mostly because you blink less. Usually this is temporary rather than permanent damage. Blue-light glasses haven't been proven to fix eye strain for most people—taking a 20-second break every 20 minutes to look 20 feet away helps much more.",
+      "kidFriendly": "Staring at tablets or computers for too long won't usually ruin your eyes forever, but it can make them feel dry and tired because you forget to blink! Try the 20-20-20 game: every 20 minutes, look across the room for 20 seconds to give your eyes a mini vacation."
+    },
+    "doctorQuestions": [
+      "Are my tired eyes or headaches from screen habits, or could I need an updated lens prescription?",
+      "What screen distance, lighting, and break habits work best for my daily computer setup?",
+      "Which eye symptoms—like sudden flashes or double vision—need prompt evaluation?"
+    ]
+  },
+  {
+    "id": "honey-soothes-cough",
+    "title": "Honey can help soothe a cough in adults and children over age 1",
+    "category": "Cold & Flu",
+    "keywords": [
+      "honey",
+      "cough",
+      "soothe cough",
+      "sore throat",
+      "lemon and honey",
+      "natural remedy",
+      "home remedy",
+      "baby",
+      "infant",
+      "nighttime cough",
+      "throat irritation"
+    ],
+    "status": "Supported by evidence",
+    "sourceName": "NHS",
+    "sourceUrl": "https://www.nhs.uk/conditions/common-cold/",
+    "explanations": {
+      "standard": "Clinical guidance recognizes warm water with honey (often paired with lemon) as a gentle, evidence-supported home option to soothe throat irritation and ease mild cough symptoms in adults and children aged 12 months and older. Honey coats the throat and appears to perform similarly to or better than some basic over-the-counter cough syrups for comfort. Safety note: never give honey to infants under 1 year old due to the risk of infant botulism.",
+      "simple": "Yes—a spoonful of honey or a warm honey-and-lemon drink can help coat a scratchy throat and calm a mild cough for adults and kids over age 1. Remember one very important safety rule: never give honey to babies under 12 months old, because it can make them seriously ill.",
+      "kidFriendly": "Yep! Warm honey and lemon can coat a tickly throat and help calm a cough—just make sure you're older than 1 year! Babies under 1 year old must never have honey because their tiny tummies aren't ready for it yet."
+    },
+    "doctorQuestions": [
+      "How long can a typical viral cough last before I should have it checked out?",
+      "Are there any reasons—such as diabetes or allergies—why I should avoid using honey for throat relief?",
+      "Which cough symptoms (like trouble breathing or high fever) need urgent medical attention?"
+    ]
+  },
+  {
+    "id": "adult-sleep-duration",
+    "title": "Most adults need 7 or more hours of sleep each night",
+    "category": "Sleep",
+    "keywords": [
+      "7 hours",
+      "8 hours",
+      "how much sleep",
+      "adults need",
+      "sleep duration",
+      "sleep hours",
+      "healthy sleep",
+      "lack of sleep",
+      "sleep deprivation",
+      "bedtime",
+      "rest"
+    ],
+    "status": "Supported by evidence",
+    "sourceName": "CDC",
+    "sourceUrl": "https://www.cdc.gov/sleep/",
+    "explanations": {
+      "standard": "Public health agencies including the CDC advise that most adults aged 18 to 60 need at least 7 hours of quality sleep per night, and older adults generally benefit from 7 to 9 hours (7 to 8 for 65+). Consistent adequate sleep supports memory consolidation, immune regulation, cardiovascular health, and metabolic balance. Regularly sleeping less than 7 hours is associated with elevated risks of mood challenges, accidents, and chronic health conditions.",
+      "simple": "Most adults really do need at least 7 hours of good sleep every night—and many feel best with 7 to 9 hours. Good sleep helps your brain focus, steadies your mood, keeps your immune system strong, and lowers the risk of long-term health problems.",
+      "kidFriendly": "Grown-ups need at least 7 hours of sleep every night, and kids and teens need even more! While you sleep, your brain saves what you learned during the day and your body repairs itself for tomorrow."
+    },
+    "doctorQuestions": [
+      "If I get 7 or more hours in bed but still wake up exhausted, what could affect my sleep quality?",
+      "Do any of my evening habits or medications interfere with staying asleep through the night?",
+      "Would keeping a brief sleep diary before our next visit be helpful?"
+    ]
+  },
+  {
+    "id": "vitamin-d-health",
+    "title": "Vitamin D supports bone, muscle, and overall health",
+    "category": "Vitamins",
+    "keywords": [
+      "vitamin d",
+      "sunshine vitamin",
+      "sunlight",
+      "bones",
+      "bone health",
+      "calcium",
+      "muscles",
+      "winter supplement",
+      "deficiency",
+      "immune system",
+      "osteoporosis"
+    ],
+    "status": "Supported by evidence",
+    "sourceName": "NHS",
+    "sourceUrl": "https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-d/",
+    "explanations": {
+      "standard": "Vitamin D plays a well-established role in regulating calcium and phosphate levels, which are essential for maintaining strong bones, healthy teeth, and normal muscle function. Because sunlight triggers vitamin D production in the skin, people living in lower-sunlight regions or spending most days indoors often have lower levels during autumn and winter. Health bodies recommend modest daily supplements when sun exposure is limited, while cautioning against excessive high doses without medical guidance.",
+      "simple": "Vitamin D is essential for keeping your bones, teeth, and muscles strong because it helps your body use calcium. Your skin makes it from sunlight, so many people don't get enough during cloudy or winter months. A modest daily supplement can help if recommended, though taking too much isn't safe.",
+      "kidFriendly": "Vitamin D is called the sunshine vitamin! It helps your body use calcium to build super-strong bones and muscles. In sunny weather your skin makes some, and foods like fortified milk or fish—or a doctor-approved vitamin—help when it's cloudy."
+    },
+    "doctorQuestions": [
+      "Given my skin tone, sun exposure, and climate, should I consider a daily vitamin D supplement?",
+      "What dose is safe for me, and how can I avoid taking too much?",
+      "Do I need a blood test to check my current vitamin D level before adjusting intake?"
+    ]
+  },
+  {
+    "id": "handwashing-prevents-illness",
+    "title": "Washing your hands with soap helps prevent common infections",
+    "category": "Prevention",
+    "keywords": [
+      "handwashing",
+      "wash hands",
+      "soap",
+      "soap and water",
+      "germs",
+      "sanitizer",
+      "20 seconds",
+      "prevent infection",
+      "prevent cold",
+      "hygiene",
+      "flu prevention",
+      "stomach bug"
+    ],
+    "status": "Supported by evidence",
+    "sourceName": "CDC",
+    "sourceUrl": "https://www.cdc.gov/clean-hands/",
+    "explanations": {
+      "standard": "Consistent handwashing with soap and clean running water for at least 20 seconds is one of the most effective, low-cost public health measures for reducing respiratory and gastrointestinal infections. Soap molecules lift and break apart microbes and dirt so they rinse safely away before reaching your eyes, nose, or mouth. When soap and water are unavailable, an alcohol-based hand sanitizer with at least 60% alcohol is a helpful alternative for many germs.",
+      "simple": "Washing your hands with soap and water for 20 seconds really does stop many everyday illnesses from spreading. It washes away cold, flu, and stomach germs before they enter your body. If you don't have a sink nearby, hand sanitizer with at least 60% alcohol is a good backup.",
+      "kidFriendly": "Soap and water are tiny germ-busters! Scrubbing your hands for 20 seconds—about as long as singing 'Happy Birthday' twice—washes away sneaky germs that cause colds and tummy aches so you stay ready to play."
+    },
+    "doctorQuestions": [
+      "What are the most important moments in the day to wash hands when caring for someone who is sick?",
+      "Are there gentle soap or moisturizer options if frequent handwashing irritates my skin?",
+      "Which types of germs require soap and water rather than hand sanitizer alone?"
+    ]
+  }
+]
