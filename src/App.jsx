@@ -45,7 +45,7 @@ export default function App() {
     readingLevel,
     setReadingLevel,
     hasSearched,
-    checkClaim,
+    runClaimCheck,
     selectClaimDirect,
     clearSearch,
   } = useClaimCheck();
@@ -78,11 +78,11 @@ export default function App() {
       inputRef.current?.focus();
       return;
     }
-    checkClaim();
+    runClaimCheck(inputValue);
   };
 
   const handleExampleClick = (example) => {
-    checkClaim(example.label);
+    runClaimCheck(example.label);
   };
 
   const focusSearch = () => {
@@ -155,7 +155,7 @@ export default function App() {
               aria-label="Check a health claim"
               className="mt-7 max-w-xl sm:mt-8"
             >
-              <div className="search-shell flex items-center gap-2 rounded-full border border-white/20 bg-white/10 p-1.5 pl-4 text-white backdrop-blur-md transition-all">
+              <div className="search-shell flex items-center gap-2 rounded-full border border-white/20 bg-white/10 p-1.5 pl-4 text-white backdrop-blur-md transition-all focus-within:border-emerald-400/60 focus-within:ring-2 focus-within:ring-emerald-400/20">
                 <Search className="h-4.5 w-4.5 shrink-0 text-white/60" aria-hidden="true" />
                 <label htmlFor="claim-input" className="sr-only">
                   Paste or type a health claim to check
@@ -167,7 +167,7 @@ export default function App() {
                   value={inputValue}
                   onChange={(e) => setInputValue(e.target.value)}
                   placeholder="Ask e.g. 'Does cracking your knuckles give you arthritis?'"
-                  className="w-full min-w-0 bg-transparent py-2.5 text-sm text-white placeholder:text-white/60 focus:outline-none sm:text-[15px]"
+                  className="w-full min-w-0 border-0 bg-transparent py-2.5 text-sm text-white outline-none placeholder:text-white/60 focus:outline-none focus:ring-0 focus-visible:outline-none sm:text-[15px]"
                   autoComplete="off"
                 />
                 {inputValue && (
@@ -263,7 +263,7 @@ export default function App() {
                 <FallbackCard
                   query={result?.query || inputValue}
                   onOpenLibrary={() => setLibraryOpen(true)}
-                  onSelectExample={(text) => checkClaim(text)}
+                  onSelectExample={(text) => runClaimCheck(text)}
                 />
               </div>
             )}

@@ -60,9 +60,10 @@ export function useClaimCheck() {
     return () => cancelPendingRequest();
   }, [cancelPendingRequest]);
 
-  const checkClaim = useCallback(
+  const runClaimCheck = useCallback(
     async (overrideQuery) => {
       const targetQuery = typeof overrideQuery === 'string' ? overrideQuery : inputValue;
+      console.log('SUBMIT FIRED:', targetQuery);
       const trimmed = targetQuery.trim();
       if (!trimmed) return;
 
@@ -189,7 +190,8 @@ export function useClaimCheck() {
     readingLevel,
     setReadingLevel,
     hasSearched,
-    checkClaim,
+    runClaimCheck,
+    checkClaim: runClaimCheck,
     selectClaimDirect,
     clearSearch,
   };

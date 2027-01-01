@@ -239,6 +239,7 @@ function createTimedSignal(outerSignal, timeoutMs) {
 
 async function callGeminiModel({ model, apiKey, query, signal }) {
   const endpoint = `${GEMINI_API_BASE}/${encodeURIComponent(model)}:generateContent`;
+  console.log('CALLING GEMINI FOR:', query);
   const response = await fetch(endpoint, {
     method: 'POST',
     signal,
@@ -293,7 +294,7 @@ export async function verifyClaimWithGemini(
   { signal, timeoutMs = REQUEST_TIMEOUT_MS } = {}
 ) {
   const trimmed = String(query || '').trim();
-  const apiKey = (import.meta.env?.VITE_GEMINI_API_KEY || '').trim();
+  const apiKey = (import.meta.env.VITE_GEMINI_API_KEY || '').trim();
 
   if (!trimmed || !apiKey) {
     return { ok: false, claim: null, aborted: false };
