@@ -1,24 +1,43 @@
-import { useState, useRef, useCallback } from 'react';
+import { useRef, useEffect } from 'react';
 import {
-  CheckCircle2,
-  ExternalLink,
-  SlidersHorizontal,
-  Stethoscope,
+  ArrowRight,
+  Loader2,
+  Search,
+  X,
 } from 'lucide-react';
-import { useClaimCheck } from './hooks/useClaimCheck';
-import { Header } from './components/Header';
-import { HeroSearch } from './components/HeroSearch';
+import { useClaimCheck, EXAMPLE_PROMPTS } from './hooks/useClaimCheck';
 import { ResultBento } from './components/ResultBento';
 import { ClaimLoadingCard } from './components/ClaimLoadingCard';
 import { FallbackCard } from './components/FallbackCard';
 import { ClaimsLibraryModal } from './components/ClaimsLibraryModal';
-import { Footer } from './components/Footer';
 import { Toast } from './components/Toast';
+import { useState, useCallback } from 'react';
+
+const TAG_DOT = {
+  'Common myth': 'bg-rose-400',
+  'Needs context': 'bg-amber-400',
+  'Supported by evidence': 'bg-emerald-400',
+};
+
+function MedLensCenterMark() {
+  return (
+    <svg viewBox="0 0 36 36" fill="none" aria-hidden="true" className="h-8 w-8">
+      <path
+        d="M5 18.5C11.2 18.5 14.5 14.6 14.5 8V6H19.5V10.5C19.5 17.8 14.5 23.2 6.8 23.5H5V18.5Z"
+        fill="#6DF037"
+      />
+      <rect x="20" y="13" width="6.5" height="6.5" rx="1.6" fill="#00D2B8" />
+      <path
+        d="M17 20.5H27C27 25.8 23.4 29.8 18.2 30H17V20.5Z"
+        fill="#0D8EF2"
+      />
+    </svg>
+  );
+}
 
 export default function App() {
   const {
     claims,
-    statusCounts,
     inputValue,
     setInputValue,
     result,
@@ -34,6 +53,8 @@ export default function App() {
   const [libraryOpen, setLibraryOpen] = useState(false);
   const [toast, setToast] = useState({ visible: false, message: '' });
   const toastTimerRef = useRef(null);
+  const inputRef = useRef(null);
+  const resultsRef = useRef(null);
 
   const showToast = useCallback((message) => {
     setToast({ visible: true, message });
@@ -45,144 +66,274 @@ export default function App() {
     }, 2400);
   }, []);
 
+  useEffect(() => {
+    if (hasSearched && resultsRef.current) {
+      resultsRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [hasSearched, isVerifying, result?.bestMatch?.id]);
+
+  const handleFormSubmit = (e) => {
+    e.preventDefault();
+    if (!inputValue.trim()) {
+      inputRef.current?.focus();
+      return;
+    }
+    checkClaim();
+  };
+
   const handleExampleClick = (example) => {
     checkClaim(example.label);
   };
 
+  const focusSearch = () => {
+    inputRef.current?.focus();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
-    <div className="medlens-bg relative flex min-h-screen flex-col">
-      {/* Subtle architectural dot grid */}
-      <div
-        aria-hidden="true"
-        className="medlens-grid pointer-events-none fixed inset-x-0 top-0 h-[420px]"
-      />
+    <div className="medlens-canvas relative flex min-h-screen flex-col">
+      <div aria-hidden="true" className="medlens-grain" />
 
-      <div className="relative z-10 flex min-h-screen flex-col">
-        <Header
-          totalClaims={claims.length}
-          onOpenLibrary={() => setLibraryOpen(true)}
-          onReset={clearSearch}
-        />
+      {/* Top Navigation Bar */}
+      <header className="relative z-20 mx-auto flex w-full max-w-[1360px] items-center justify-between px-5 pt-6 pb-3 sm:px-10 sm:pt-8">
+        <button
+          type="button"
+          onClick={clearSearch}
+          className="cursor-pointer font-serif text-2xl font-medium tracking-[-0.02em] text-white transition hover:opacity-85 sm:text-[26px]"
+        >
+          MedLens
+        </button>
 
-        <main className="flex-1">
-          <HeroSearch
-            inputValue={inputValue}
-            onChange={setInputValue}
-            onSubmit={() => checkClaim()}
-            onClear={clearSearch}
-            onExampleClick={handleExampleClick}
-            hasSearched={hasSearched}
-            isSearching={isVerifying}
-          />
+        <button
+          type="button"
+          onClick={clearSearch}
+          aria-label="MedLens home"
+          className="hidden cursor-pointer transition hover:scale-105 md:block"
+        >
+          <MedLensCenterMark />
+        </button>
 
-          {/* Active Result (Local match or live public health consensus card) */}
-          {hasSearched && result?.bestMatch && (
-            <ResultBento
-              result={result}
-              totalClaims={claims.length}
-              readingLevel={readingLevel}
-              onReadingLevelChange={setReadingLevel}
-              onCopyQuestions={showToast}
-              onSelectClaim={selectClaimDirect}
-              onOpenLibrary={() => setLibraryOpen(true)}
-            />
-          )}
+        <nav aria-label="Primary navigation" className="flex items-center gap-4 sm:gap-6">
+          <button
+            type="button"
+            onClick={focusSearch}
+            className="hidden cursor-pointer text-xs font-semibold uppercase tracking-[0.09em] text-white/80 transition hover:text-white sm:inline-block"
+          >
+            Verify
+          </button>
+          <span aria-hidden="true" className="hidden h-px w-6 bg-white/30 sm:inline-block" />
+          <button
+            type="button"
+            onClick={() => setLibraryOpen(true)}
+            className="inline-flex cursor-pointer items-center rounded-full border border-white/35 bg-white/[0.06] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-white backdrop-blur-sm transition hover:border-white hover:bg-white hover:text-slate-950"
+          >
+            Library
+          </button>
+        </nav>
+      </header>
 
-          {/* Loading Skeleton while verifying new health claim */}
-          {hasSearched && !result?.bestMatch && isVerifying && (
-            <ClaimLoadingCard query={result?.query || inputValue} />
-          )}
+      {/* Main Hero & Live Verification Stage */}
+      <main className="relative z-10 mx-auto flex w-full max-w-[1360px] flex-1 flex-col justify-between px-5 pt-4 pb-8 sm:px-10 sm:pt-8">
+        {/* Hero Composition */}
+        <section className="relative grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-6">
+          {/* Left Column: Giant Editorial Headline + Supporting Copy + Dark Glass Search */}
+          <div className="relative z-10 lg:col-span-7">
+            <h1 className="hero-editorial-title text-[52px] sm:text-[78px] xl:text-[106px]">
+              Turn Myths into
+              <br />
+              Clear Facts
+            </h1>
 
-          {/* Graceful Fallback when no match could be verified */}
-          {hasSearched && !result?.bestMatch && !isVerifying && (
-            <FallbackCard
-              query={result?.query || inputValue}
-              onOpenLibrary={() => setLibraryOpen(true)}
-              onSelectExample={(text) => checkClaim(text)}
-            />
-          )}
+            <p className="mt-5 max-w-md text-lg font-normal leading-snug text-slate-200/90 sm:mt-6 sm:text-[22px]">
+              Verify any health claim with trusted NHS, WHO, CDC &amp; MedlinePlus consensus.
+            </p>
 
-          {/* Clean bento overview strip before first search */}
-          {!hasSearched && (
-            <section
-              aria-label="How MedLens works"
-              className="mx-auto max-w-5xl px-4 pb-16 sm:px-6"
+            {/* Translucent Dark Glass Search Bar */}
+            <form
+              onSubmit={handleFormSubmit}
+              role="search"
+              aria-label="Check a health claim"
+              className="mt-7 max-w-xl sm:mt-8"
             >
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                <div className="glass-card rounded-3xl p-6 transition hover:-translate-y-0.5 hover:border-teal-200">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 ring-1 ring-emerald-200/70">
-                    <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
-                  </div>
-                  <h2 className="mt-4 text-base font-bold tracking-tight text-slate-900">
-                    Trust Check Badges
-                  </h2>
-                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-                    Instantly see whether a claim is evidence-backed, needs context, or a common
-                    myth—with clickable NHS, WHO, CDC, and MedlinePlus links.
-                  </p>
-                </div>
+              <div className="search-shell flex items-center gap-2 rounded-full border border-white/20 bg-white/10 p-1.5 pl-4 text-white backdrop-blur-md transition-all">
+                <Search className="h-4.5 w-4.5 shrink-0 text-white/60" aria-hidden="true" />
+                <label htmlFor="claim-input" className="sr-only">
+                  Paste or type a health claim to check
+                </label>
+                <input
+                  ref={inputRef}
+                  id="claim-input"
+                  type="text"
+                  value={inputValue}
+                  onChange={(e) => setInputValue(e.target.value)}
+                  placeholder="Ask e.g. 'Does cracking your knuckles give you arthritis?'"
+                  className="w-full min-w-0 bg-transparent py-2.5 text-sm text-white placeholder:text-white/60 focus:outline-none sm:text-[15px]"
+                  autoComplete="off"
+                />
+                {inputValue && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      clearSearch();
+                      inputRef.current?.focus();
+                    }}
+                    aria-label="Clear search"
+                    className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-white/60 transition hover:bg-white/15 hover:text-white"
+                  >
+                    <X className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                )}
 
-                <div className="glass-card rounded-3xl p-6 transition hover:-translate-y-0.5 hover:border-teal-200">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-teal-50 text-[#0D9488] ring-1 ring-teal-200/70">
-                    <SlidersHorizontal className="h-5 w-5" aria-hidden="true" />
-                  </div>
-                  <h2 className="mt-4 text-base font-bold tracking-tight text-slate-900">
-                    3 Reading Levels
-                  </h2>
-                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-                    Slide smoothly between Standard, Simple, and Kid-Friendly (Grade 6) summaries
-                    with zero page reloads.
-                  </p>
-                </div>
-
-                <div className="glass-card rounded-3xl p-6 transition hover:-translate-y-0.5 hover:border-teal-200">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-blue-50 text-[#2563EB] ring-1 ring-blue-200/70">
-                    <Stethoscope className="h-5 w-5" aria-hidden="true" />
-                  </div>
-                  <h2 className="mt-4 text-base font-bold tracking-tight text-slate-900">
-                    Ask Your Doctor
-                  </h2>
-                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-                    Every result includes 3 practical, non-diagnostic questions you can copy in one
-                    tap and bring to a real clinician.
-                  </p>
-                </div>
-              </div>
-
-              {/* Compact local database overview bar */}
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200/80 bg-white/70 px-5 py-3.5 text-xs text-slate-600 backdrop-blur">
-                <div className="flex flex-wrap items-center gap-4">
-                  <span className="font-semibold text-slate-800">
-                    {claims.length} local claims ready:
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-full bg-rose-500" aria-hidden="true" />
-                    {statusCounts['Common myth']} myths
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-full bg-amber-500" aria-hidden="true" />
-                    {statusCounts['Needs context']} need context
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
-                    {statusCounts['Supported by evidence']} supported
-                  </span>
-                </div>
                 <button
-                  type="button"
-                  onClick={() => setLibraryOpen(true)}
-                  className="inline-flex cursor-pointer items-center gap-1 font-semibold text-[#0D9488] transition hover:text-[#0F766E]"
+                  type="submit"
+                  disabled={isVerifying}
+                  className="group inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full bg-emerald-500/90 py-2.5 pr-3 pl-4 text-xs font-semibold text-slate-950 shadow-sm transition hover:bg-emerald-400 disabled:cursor-wait disabled:opacity-80 sm:text-sm"
                 >
-                  <span>Browse library</span>
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{isVerifying ? 'Checking…' : 'Check Claim'}</span>
+                  {isVerifying ? (
+                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                  ) : (
+                    <ArrowRight
+                      className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  )}
                 </button>
               </div>
-            </section>
-          )}
-        </main>
 
-        <Footer />
-      </div>
+              {/* 4 Clickable Example Chips */}
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-white/55">
+                  Try an example
+                </span>
+                {EXAMPLE_PROMPTS.map((example) => (
+                  <button
+                    key={example.claimId}
+                    type="button"
+                    onClick={() => handleExampleClick(example)}
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-1.5 text-xs font-medium text-slate-100 backdrop-blur-sm transition hover:border-emerald-300/50 hover:bg-white/15 hover:text-white"
+                  >
+                    <span
+                      className={`h-1.5 w-1.5 shrink-0 rounded-full ${TAG_DOT[example.tag] || 'bg-emerald-400'}`}
+                      aria-hidden="true"
+                    />
+                    <span>{example.label}</span>
+                  </button>
+                ))}
+              </div>
+            </form>
+          </div>
+
+          {/* Right/Center Column: 3D Flowing Emerald-to-Blue Ribbon Visual */}
+          <div className="pointer-events-none relative flex items-center justify-center lg:col-span-5">
+            <img
+              src="/assets/hero-ribbon.png"
+              alt=""
+              aria-hidden="true"
+              className="w-full max-w-[460px] select-none object-contain drop-shadow-[0_24px_48px_rgba(0,12,36,0.55)] lg:max-w-none lg:scale-110"
+            />
+          </div>
+        </section>
+
+        {/* Live Claim Verification Output (Local Match / Loading Skeleton / Gemini Consensus / Fallback) */}
+        {hasSearched && (
+          <div ref={resultsRef} className="mt-10 scroll-mt-6">
+            {result?.bestMatch && (
+              <div className="-mx-4 sm:-mx-6">
+                <ResultBento
+                  result={result}
+                  totalClaims={claims.length}
+                  readingLevel={readingLevel}
+                  onReadingLevelChange={setReadingLevel}
+                  onCopyQuestions={showToast}
+                  onSelectClaim={selectClaimDirect}
+                  onOpenLibrary={() => setLibraryOpen(true)}
+                />
+              </div>
+            )}
+
+            {!result?.bestMatch && isVerifying && (
+              <div className="-mx-4 sm:-mx-6">
+                <ClaimLoadingCard query={result?.query || inputValue} />
+              </div>
+            )}
+
+            {!result?.bestMatch && !isVerifying && (
+              <div className="-mx-4 sm:-mx-6">
+                <FallbackCard
+                  query={result?.query || inputValue}
+                  onOpenLibrary={() => setLibraryOpen(true)}
+                  onSelectExample={(text) => checkClaim(text)}
+                />
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Bottom Subtle Inline "How It Works" Strip + Minimal Disclaimer Footer */}
+        <div className="mt-12 space-y-6">
+          <section
+            aria-label="How MedLens works"
+            className="flex flex-col items-start justify-center gap-3 border-t border-white/10 pt-6 text-xs text-slate-300 sm:flex-row sm:items-center sm:gap-6 sm:text-sm"
+          >
+            <span className="flex items-center gap-2">
+              <span className="font-semibold text-emerald-300">1.</span>
+              <span>Paste a claim</span>
+            </span>
+            <span aria-hidden="true" className="hidden h-4 w-px bg-white/15 sm:inline-block" />
+            <span className="flex items-center gap-2">
+              <span className="font-semibold text-teal-300">2.</span>
+              <span>Check trusted sources</span>
+            </span>
+            <span aria-hidden="true" className="hidden h-4 w-px bg-white/15 sm:inline-block" />
+            <span className="flex items-center gap-2">
+              <span className="font-semibold text-sky-300">3.</span>
+              <span>Read simply &amp; ask your doctor</span>
+            </span>
+          </section>
+
+          <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5 text-xs text-slate-400">
+            <p>
+              MedLens never diagnoses or replaces professional medical advice—it helps you verify
+              and understand public health information.
+            </p>
+            <div className="flex items-center gap-4 font-semibold text-slate-300">
+              <a
+                href="https://www.nhs.uk/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition hover:text-white"
+              >
+                NHS
+              </a>
+              <a
+                href="https://www.who.int/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition hover:text-white"
+              >
+                WHO
+              </a>
+              <a
+                href="https://www.cdc.gov/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition hover:text-white"
+              >
+                CDC
+              </a>
+              <a
+                href="https://medlineplus.gov/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition hover:text-white"
+              >
+                MedlinePlus
+              </a>
+            </div>
+          </footer>
+        </div>
+      </main>
 
       <ClaimsLibraryModal
         isOpen={libraryOpen}
