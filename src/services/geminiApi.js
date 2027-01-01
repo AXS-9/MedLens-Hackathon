@@ -1,7 +1,7 @@
 const GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
 const PRIMARY_MODEL = 'gemini-3.5-flash-lite';
-const FALLBACK_MODELS = ['gemini-flash-latest', 'gemini-3.5-flash'];
-const REQUEST_TIMEOUT_MS = 18000;
+const FALLBACK_MODELS = ['gemini-3.6-flash', 'gemini-3.8-flash'];
+const REQUEST_TIMEOUT_MS = 8000;
 
 const ALLOWED_STATUSES = {
   supported: 'Supported by evidence',
@@ -22,16 +22,16 @@ Strict rules:
 1. NEVER diagnose, prescribe, recommend specific medications/dosages for the user, or give personal medical advice.
 2. Base explanations ONLY on established public health consensus from NHS, WHO, CDC, and MedlinePlus.
 3. Evaluate ANY health claim or question accurately:
-   - Use "supported" when strong scientific consensus clearly supports the claim (or clearly answers "yes").
-   - Use "mixed" when evidence is partial, conditional, still evolving, depends on individual factors, or is a general open-ended question without a simple true/false verdict.
-   - Use "myth" when established scientific consensus clearly refutes the claim (or clearly answers "no" to a common misconception).
+  - Use "supported" when strong scientific consensus clearly supports the claim (or clearly answers "yes").
+  - Use "mixed" when evidence is partial, conditional, still evolving, depends on individual factors, or is a general open-ended question without a simple true/false verdict.
+  - Use "myth" when established scientific consensus clearly refutes the claim (or clearly answers "no" to a common misconception).
 4. Write clear, calm, neutral, empathetic educational copy free of alarmism or speculation.
 5. For "sourceName", choose the single best authority from: "NHS", "WHO", "CDC", or "MedlinePlus".
 6. For "sourceUrl", return a REAL official search URL for the topic on that exact site using one of these exact templates:
-   - NHS: https://www.nhs.uk/search/results?q=<url-encoded short topic>
-   - WHO: https://www.who.int/home/search-results?indexCatalogue=genericsearchindex1&searchQuery=<url-encoded short topic>&wordsMode=AnyWord
-   - CDC: https://search.cdc.gov/search/?query=<url-encoded short topic>
-   - MedlinePlus: https://vsearch.nlm.nih.gov/vivisimo/cgi-bin/query-meta?v%3Aproject=medlineplus&v%3Asources=medlineplus-bundle&query=<url-encoded short topic>
+  - NHS: https://www.nhs.uk/search/results?q=<url-encoded short topic>
+  - WHO: https://www.who.int/home/search-results?indexCatalogue=genericsearchindex1&searchQuery=<url-encoded short topic>&wordsMode=AnyWord
+  - CDC: https://search.cdc.gov/search/?query=<url-encoded short topic>
+  - MedlinePlus: https://vsearch.nlm.nih.gov/vivisimo/cgi-bin/query-meta?v%3Aproject=medlineplus&v%3Asources=medlineplus-bundle&query=<url-encoded short topic>
 7. Return valid JSON ONLY matching the exact requested schema. Do not wrap in markdown code fences.
 
 Required JSON schema:
@@ -113,7 +113,6 @@ function isOfficialSourceUrl(rawUrl, sourceName) {
   try {
     const parsed = new URL(rawUrl);
     if (parsed.protocol !== 'https:') return false;
-    // Reject bare homepages so links always land on topic-specific results.
     if ((parsed.pathname === '/' || parsed.pathname === '') && !parsed.search) {
       return false;
     }
@@ -148,7 +147,6 @@ function extractTextFromResponse(payload) {
   const parts = candidates[0]?.content?.parts;
   if (!Array.isArray(parts)) return '';
 
-  // Skip internal reasoning parts on thinking-capable Gemini models.
   return parts
     .filter((part) => !part?.thought && typeof part?.text === 'string')
     .map((part) => part.text)
@@ -188,11 +186,11 @@ export function normalizeGeminiClaim(parsed, originalQuery) {
     doctorQuestions.length === 3
       ? doctorQuestions
       : [
-          ...doctorQuestions,
-          `How does "${title}" relate to my personal health history or symptoms?`,
-          'What warning signs or reliable public health resources should I review before my next visit?',
-          'Are there safe next steps you recommend rather than relying on online advice alone?',
-        ].slice(0, 3);
+        ...doctorQuestions,
+        `How does "${title}" relate to my personal health history or symptoms?`,
+        'What warning signs or reliable public health resources should I review before my next visit?',
+        'Are there safe next steps you recommend rather than relying on online advice alone?',
+      ].slice(0, 3);
 
   return {
     id: `live-${rawStatus}-${Date.now()}`,
@@ -216,7 +214,11 @@ export function normalizeGeminiClaim(parsed, originalQuery) {
 
 function createTimedSignal(outerSignal, timeoutMs) {
   const controller = new AbortController();
-  const timerId = globalThis.setTimeout(() => controller.abort('timeout'), timeoutMs);
+  let timedOut = false;
+  const timerId = globalThis.setTimeout(() => {
+    timedOut = true;
+    controller.abort('timeout');
+  }, timeoutMs);
 
   const onOuterAbort = () => controller.abort('cancelled');
   if (outerSignal) {
@@ -230,6 +232,7 @@ function createTimedSignal(outerSignal, timeoutMs) {
 
   return {
     signal: controller.signal,
+    didTimeout: () => timedOut,
     cleanup: () => {
       globalThis.clearTimeout(timerId);
       if (outerSignal) outerSignal.removeEventListener('abort', onOuterAbort);
@@ -239,7 +242,6 @@ function createTimedSignal(outerSignal, timeoutMs) {
 
 async function callGeminiModel({ model, apiKey, query, signal }) {
   const endpoint = `${GEMINI_API_BASE}/${encodeURIComponent(model)}:generateContent`;
-  console.log('CALLING GEMINI FOR:', query);
   const response = await fetch(endpoint, {
     method: 'POST',
     signal,
@@ -262,7 +264,6 @@ async function callGeminiModel({ model, apiKey, query, signal }) {
         },
       ],
       generationConfig: {
-        temperature: 0.2,
         responseMimeType: 'application/json',
         responseSchema: RESPONSE_SCHEMA,
       },
@@ -285,10 +286,6 @@ async function callGeminiModel({ model, apiKey, query, signal }) {
   return normalizeGeminiClaim(parsed, query);
 }
 
-/**
- * Verify and explain any health claim or question using the Gemini API.
- * Returns { ok: true, claim } on success, or { ok: false, claim: null, aborted } on failure.
- */
 export async function verifyClaimWithGemini(
   query,
   { signal, timeoutMs = REQUEST_TIMEOUT_MS } = {}
@@ -296,37 +293,48 @@ export async function verifyClaimWithGemini(
   const trimmed = String(query || '').trim();
   const apiKey = (import.meta.env.VITE_GEMINI_API_KEY || '').trim();
 
-  if (!trimmed || !apiKey) {
+  if (!trimmed) {
     return { ok: false, claim: null, aborted: false };
   }
 
-  const timed = createTimedSignal(signal, timeoutMs);
+  if (!apiKey) {
+    console.warn('[MedLens] Missing VITE_GEMINI_API_KEY; skipping live verification.');
+    return { ok: false, claim: null, aborted: false };
+  }
+
   const modelsToTry = [PRIMARY_MODEL, ...FALLBACK_MODELS];
+  const retryableStatuses = new Set([404, 429, 500, 502, 503, 504]);
 
-  try {
-    for (let i = 0; i < modelsToTry.length; i += 1) {
-      const model = modelsToTry[i];
-      try {
-        const claim = await callGeminiModel({
-          model,
-          apiKey,
-          query: trimmed,
-          signal: timed.signal,
-        });
-        return { ok: true, claim, aborted: false };
-      } catch (err) {
-        if (signal?.aborted) {
-          return { ok: false, claim: null, aborted: true };
-        }
-        // Only try fallback model if the current model endpoint isn't found (404).
-        const canFallback = err?.status === 404 && i < modelsToTry.length - 1;
-        if (!canFallback) {
-          return { ok: false, claim: null, aborted: false };
-        }
+  for (let i = 0; i < modelsToTry.length; i += 1) {
+    const model = modelsToTry[i];
+    const timed = createTimedSignal(signal, timeoutMs);
+    try {
+      const claim = await callGeminiModel({
+        model,
+        apiKey,
+        query: trimmed,
+        signal: timed.signal,
+      });
+      return { ok: true, claim, aborted: false };
+    } catch (err) {
+      if (signal?.aborted) {
+        return { ok: false, claim: null, aborted: true };
       }
+      if (timed.didTimeout()) {
+        console.warn(`[MedLens] Gemini request timed out on ${model}.`);
+      } else {
+        console.warn(`[MedLens] Model ${model} failed:`, err?.message || err);
+      }
+      const canFallback =
+        i < modelsToTry.length - 1 &&
+        (timed.didTimeout() || !err?.status || retryableStatuses.has(err.status));
+      if (!canFallback) {
+        return { ok: false, claim: null, aborted: false };
+      }
+    } finally {
+      timed.cleanup();
     }
-    return { ok: false, claim: null, aborted: false };
-  } finally {
-    timed.cleanup();
   }
+
+  return { ok: false, claim: null, aborted: false };
 }
