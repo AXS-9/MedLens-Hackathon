@@ -19,18 +19,26 @@ const TAG_DOT = {
   'Supported by evidence': 'bg-emerald-400',
 };
 
-function MedLensCenterMark() {
+function MedLensBrandMark() {
   return (
-    <svg viewBox="0 0 36 36" fill="none" aria-hidden="true" className="h-8 w-8">
-      <path
-        d="M5 18.5C11.2 18.5 14.5 14.6 14.5 8V6H19.5V10.5C19.5 17.8 14.5 23.2 6.8 23.5H5V18.5Z"
-        fill="#6DF037"
-      />
-      <rect x="20" y="13" width="6.5" height="6.5" rx="1.6" fill="#00D2B8" />
-      <path
-        d="M17 20.5H27C27 25.8 23.4 29.8 18.2 30H17V20.5Z"
-        fill="#0D8EF2"
-      />
+    <svg
+      viewBox="0 0 36 36"
+      width="28"
+      height="28"
+      fill="none"
+      aria-hidden="true"
+      className="h-7 w-7 shrink-0"
+    >
+      <defs>
+        <linearGradient id="ml-brand-grad" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#4ADE80" />
+          <stop offset="50%" stopColor="#2DD4BF" />
+          <stop offset="100%" stopColor="#38BDF8" />
+        </linearGradient>
+      </defs>
+      <circle cx="16" cy="16" r="10.5" stroke="url(#ml-brand-grad)" strokeWidth="2.6" />
+      <path d="M23.8 23.8L30.5 30.5" stroke="#38BDF8" strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M16 11.5V20.5M11.5 16H20.5" stroke="#F8FAFC" strokeWidth="2.2" strokeLinecap="round" />
     </svg>
   );
 }
@@ -99,25 +107,17 @@ export default function App() {
         <button
           type="button"
           onClick={clearSearch}
-          className="cursor-pointer font-serif text-2xl font-medium tracking-[-0.02em] text-white transition hover:opacity-85 sm:text-[26px]"
+          className="inline-flex cursor-pointer items-center gap-2.5 font-serif text-2xl font-medium leading-none tracking-[-0.02em] text-white transition hover:opacity-90 sm:text-[26px]"
         >
-          MedLens
-        </button>
-
-        <button
-          type="button"
-          onClick={clearSearch}
-          aria-label="MedLens home"
-          className="hidden cursor-pointer transition hover:scale-105 md:block"
-        >
-          <MedLensCenterMark />
+          <MedLensBrandMark />
+          <span>MedLens</span>
         </button>
 
         <nav aria-label="Primary navigation" className="flex items-center gap-4 sm:gap-6">
           <button
             type="button"
             onClick={focusSearch}
-            className="hidden cursor-pointer text-xs font-semibold uppercase tracking-[0.09em] text-white/80 transition hover:text-white sm:inline-block"
+            className="inline-flex cursor-pointer items-center text-xs font-semibold uppercase leading-none tracking-[0.09em] text-white/85 transition hover:text-white"
           >
             Verify
           </button>
@@ -125,7 +125,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => setLibraryOpen(true)}
-            className="inline-flex cursor-pointer items-center rounded-full border border-white/35 bg-white/[0.06] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-white backdrop-blur-sm transition hover:border-white hover:bg-white hover:text-slate-950"
+            className="inline-flex cursor-pointer items-center rounded-full border border-white/35 bg-white/[0.06] px-4 py-2 text-xs font-semibold uppercase leading-none tracking-[0.08em] text-white backdrop-blur-sm transition hover:border-white hover:bg-white hover:text-slate-950"
           >
             Library
           </button>
@@ -156,7 +156,7 @@ export default function App() {
               className="mt-7 max-w-xl sm:mt-8"
             >
               <div className="search-shell flex items-center gap-2 rounded-full border border-white/20 bg-white/10 p-1.5 pl-4 text-white backdrop-blur-md transition-all focus-within:border-emerald-400/60 focus-within:ring-2 focus-within:ring-emerald-400/20">
-                <Search className="h-4.5 w-4.5 shrink-0 text-white/60" aria-hidden="true" />
+                <Search className="h-4 w-4 shrink-0 stroke-[1.75] text-white/60" aria-hidden="true" />
                 <label htmlFor="claim-input" className="sr-only">
                   Paste or type a health claim to check
                 </label>
@@ -180,21 +180,21 @@ export default function App() {
                     aria-label="Clear search"
                     className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-white/60 transition hover:bg-white/15 hover:text-white"
                   >
-                    <X className="h-4 w-4" aria-hidden="true" />
+                    <X className="h-4 w-4 stroke-[1.75]" aria-hidden="true" />
                   </button>
                 )}
 
                 <button
                   type="submit"
                   disabled={isVerifying}
-                  className="group inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full bg-emerald-500/90 py-2.5 pr-3 pl-4 text-xs font-semibold text-slate-950 shadow-sm transition hover:bg-emerald-400 disabled:cursor-wait disabled:opacity-80 sm:text-sm"
+                  className="group inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-emerald-500/90 py-2.5 pr-3.5 pl-4 text-xs font-semibold text-slate-950 shadow-sm transition hover:bg-emerald-400 disabled:cursor-wait disabled:opacity-80 sm:text-sm"
                 >
                   <span>{isVerifying ? 'Checking…' : 'Check Claim'}</span>
                   {isVerifying ? (
-                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                    <Loader2 className="h-4 w-4 animate-spin stroke-[1.75]" aria-hidden="true" />
                   ) : (
                     <ArrowRight
-                      className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                      className="h-4 w-4 stroke-[1.75] transition-transform group-hover:translate-x-0.5"
                       aria-hidden="true"
                     />
                   )}
@@ -225,12 +225,14 @@ export default function App() {
           </div>
 
           {/* Right/Center Column: 3D Flowing Emerald-to-Blue Ribbon Visual */}
-          <div className="pointer-events-none relative flex items-center justify-center lg:col-span-5">
+          <div className="pointer-events-none relative flex items-center justify-center lg:col-span-5 lg:pl-2">
             <img
               src="/assets/hero-ribbon.png"
               alt=""
+              width="939"
+              height="697"
               aria-hidden="true"
-              className="w-full max-w-[460px] select-none object-contain drop-shadow-[0_24px_48px_rgba(0,12,36,0.55)] lg:max-w-none lg:scale-110"
+              className="h-auto w-full max-w-[360px] select-none object-contain drop-shadow-[0_24px_48px_rgba(0,12,36,0.55)] sm:max-w-[440px] lg:max-w-full"
             />
           </div>
         </section>
@@ -276,33 +278,33 @@ export default function App() {
             aria-label="How MedLens works"
             className="flex flex-col items-start justify-center gap-3 border-t border-white/10 pt-6 text-xs text-slate-300 sm:flex-row sm:items-center sm:gap-6 sm:text-sm"
           >
-            <span className="flex items-center gap-2">
+            <span className="inline-flex items-center gap-2 leading-snug">
               <span className="font-semibold text-emerald-300">1.</span>
               <span>Paste a claim</span>
             </span>
-            <span aria-hidden="true" className="hidden h-4 w-px bg-white/15 sm:inline-block" />
-            <span className="flex items-center gap-2">
+            <span aria-hidden="true" className="hidden h-3.5 w-px bg-white/15 sm:inline-block" />
+            <span className="inline-flex items-center gap-2 leading-snug">
               <span className="font-semibold text-teal-300">2.</span>
               <span>Check trusted sources</span>
             </span>
-            <span aria-hidden="true" className="hidden h-4 w-px bg-white/15 sm:inline-block" />
-            <span className="flex items-center gap-2">
+            <span aria-hidden="true" className="hidden h-3.5 w-px bg-white/15 sm:inline-block" />
+            <span className="inline-flex items-center gap-2 leading-snug">
               <span className="font-semibold text-sky-300">3.</span>
               <span>Read simply &amp; ask your doctor</span>
             </span>
           </section>
 
-          <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5 text-xs text-slate-400">
-            <p>
+          <footer className="flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-5 text-xs text-slate-400 sm:flex-row sm:items-center">
+            <p className="leading-relaxed">
               MedLens never diagnoses or replaces professional medical advice—it helps you verify
               and understand public health information.
             </p>
-            <div className="flex items-center gap-4 font-semibold text-slate-300">
+            <div className="flex shrink-0 flex-wrap items-center gap-4 font-semibold text-slate-300">
               <a
                 href="https://www.nhs.uk/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transition hover:text-white"
+                className="inline-flex items-center leading-none transition hover:text-white"
               >
                 NHS
               </a>
@@ -310,7 +312,7 @@ export default function App() {
                 href="https://www.who.int/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transition hover:text-white"
+                className="inline-flex items-center leading-none transition hover:text-white"
               >
                 WHO
               </a>
@@ -318,7 +320,7 @@ export default function App() {
                 href="https://www.cdc.gov/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transition hover:text-white"
+                className="inline-flex items-center leading-none transition hover:text-white"
               >
                 CDC
               </a>
@@ -326,7 +328,7 @@ export default function App() {
                 href="https://medlineplus.gov/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transition hover:text-white"
+                className="inline-flex items-center leading-none transition hover:text-white"
               >
                 MedlinePlus
               </a>

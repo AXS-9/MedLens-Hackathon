@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="medlens-bg" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#075636" />
+      <stop offset="55%" stop-color="#003542" />
+      <stop offset="100%" stop-color="#01255A" />
+    </linearGradient>
+    <linearGradient id="medlens-ring" x1="14" y1="14" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4ADE80" />
+      <stop offset="50%" stop-color="#2DD4BF" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#medlens-bg)" />
+  <circle cx="30" cy="30" r="15" stroke="url(#medlens-ring)" stroke-width="4.5" />
+  <path d="M41 41L50 50" stroke="#38BDF8" stroke-width="4.5" stroke-linecap="round" />
+  <path d="M30 23.5V36.5M23.5 30H36.5" stroke="#F8FAFC" stroke-width="3.5" stroke-linecap="round" />
+</svg>
