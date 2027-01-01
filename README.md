@@ -2,7 +2,7 @@
 
 > **Ditch health myths. Read trusted easy facts. Ask doctors better.**
 
-A privacy-first public health verification web app built for the **HackTheCure — Health Education & Misinformation** track.
+A privacy-first public health verification web app built for the **HackTheCure - Health Education & Misinformation** track.
 
 ## How It Works
 
